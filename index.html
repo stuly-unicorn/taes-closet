@@ -198,7 +198,7 @@ dialog::backdrop{background:#000a}
 dialog[open]{animation:sheet .5s cubic-bezier(.2,1.2,.3,1)}
 @keyframes sheet{from{opacity:0;transform:translateY(60px) scale(.96)}}
 #toast:not([hidden]){animation:tup .5s cubic-bezier(.2,1.4,.3,1)}@keyframes tup{from{opacity:0;translate:0 40px}}
-dialog label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mute)}
+dialog label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mute)}dialog label.tick{margin:0;font-size:inherit;color:inherit}
 dialog input[type=text],dialog select{width:100%;padding:9px;font-size:16px;background:var(--room);border:1px solid var(--line);border-radius:8px}
 #preview{width:130px;height:130px;object-fit:contain;display:block;background:var(--inside);border-radius:8px;margin-bottom:6px}
 </style>
@@ -630,9 +630,9 @@ function edit(src){
   let armed=false;
   const del=isNew?null:h("button",{type:"button",onclick:()=>{if(!armed){armed=true;del.textContent="Tap again to remove";return}items[it.id]={...items[it.id],retired:true};save("items/"+it.id);dlg.close();render()}},"Remove from closet");
   dlg.replaceChildren(h("h2",null,isNew?"New item":"Edit item"),
-    h("label",{for:"f-photo"},"Photo"),prev,pick,h("div",null,cut," Cut out a plain background"),
+    h("label",{for:"f-photo"},"Photo"),prev,pick,h("label",{class:"tick"},cut," Cut out a plain background"),
     h("label",{for:"f-name"},"Name"),name,h("label",{for:"f-cat"},"Type"),cat,
-    h("div",{style:"margin-top:8px"},jeans," These are jeans (long pants only)"),
+    h("label",{class:"tick",style:"margin-top:8px"},jeans," These are jeans (long pants only)"),
     h("label",{for:"f-color"},"Colour (used until there is a photo)"),color,
     ...tags("Temperature",TEMPS,"temps"),...tags("Weather",SKIES,"skies"),err,
     h("div",{class:"row",style:"margin-top:14px"},ok,h("button",{type:"button",onclick:()=>dlg.close()},"Cancel"),del));
