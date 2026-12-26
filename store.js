@@ -1,12 +1,14 @@
 /* Where the closet is saved.
    On claude.ai the page uses the storage claude.ai gives it. Anywhere else (the Home Screen app from GitHub)
    everything stays on this phone, in the browser's own database, and is never sent anywhere. */
+/* The database is called "taes-closet" because every app on the same github.io address shares one set of databases,
+   and the older closet-app there already uses "closet". */
 const Store=(()=>{
 const onClaude=!!(window.claude&&window.claude.use),urls={},subs=[];let idb=null,docs={};
 const ask=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const done=t=>new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||Error("Not saved"))});
 async function open(){
-  const r=indexedDB.open("closet",1);r.onupgradeneeded=()=>{r.result.createObjectStore("docs");r.result.createObjectStore("photos")};idb=await ask(r);
+  const r=indexedDB.open("taes-closet",1);r.onupgradeneeded=()=>{r.result.createObjectStore("docs");r.result.createObjectStore("photos")};idb=await ask(r);
   const t=idb.transaction(["docs","photos"]),D=t.objectStore("docs"),P=t.objectStore("photos");
   const [k,v,pk,pv]=await Promise.all([ask(D.getAllKeys()),ask(D.getAll()),ask(P.getAllKeys()),ask(P.getAll())]);
   k.forEach((x,i)=>docs[x]=v[i]);pk.forEach((x,i)=>urls[x]=URL.createObjectURL(pv[i]));

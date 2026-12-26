@@ -9,13 +9,21 @@ Moved here from a claude.ai artifact on 2026-12-25. It is plain HTML/CSS/JS with
 - Must be served over http(s), not opened as a file, or the service worker won't register.
 - To test on the iPhone over Wi-Fi: open `http://<mac-ip>:8000` in Safari (the service worker needs https, so offline mode only works once hosted).
 
+## Publishing: do this after every change
+The owner's standing instruction: whenever you change files, without being asked again,
+1. bump `CACHE` in `sw.js` (closet-v2 → closet-v3, always `closet-v<number>`),
+2. commit,
+3. push to `main`.
+
+GitHub Pages serves `main` at https://stuly-unicorn.github.io/taes-closet/ about a minute later. The phone downloads the update the first time the app is opened and shows it the next time. The repo is public, so never commit photos, new backups or anything private.
+
 ## Files
 - `index.html` — all UI and logic: views Today, Closet (showcase carousel + grid toggle), This week, Stats, Rules; item editor; backup/restore.
-- `store.js` — storage layer. On claude.ai it uses `window.claude.use("db")`; anywhere else it uses IndexedDB (`closet` DB, stores `docs` and `photos`). Same Firestore-like API either way (`doc(path).set`, `onSnapshot`, `collection(c).onSnapshot`).
+- `store.js` — storage layer. On claude.ai it uses `window.claude.use("db")`; anywhere else it uses IndexedDB (`taes-closet` DB, stores `docs` and `photos`). Same Firestore-like API either way (`doc(path).set`, `onSnapshot`, `collection(c).onSnapshot`).
 - `cloth.js` — WebGL cloth renderer that tints and lights the pre-rendered garments.
 - `art.js` — ~1 MB of base64 WebP garment renders (`ART[cat] = {s, n, a, h}`). Don't hand-edit; regenerate if garments change.
 - `room-tall.webp`, `room-wide.webp` — wardrobe backgrounds (phone / desktop). `GEO` in index.html maps lamp and pedestal positions on them.
-- `sw.js` — offline cache. **Bump `CACHE` (closet-v1 → v2) whenever you change files**, or phones keep the old copy.
+- `sw.js` — offline cache. **Bump `CACHE` whenever you change files**, or phones keep the old copy. Other apps share the stuly-unicorn.github.io address, so it must only delete caches named `closet-v<number>`. A new file the app needs must be added to `SHELL`.
 - `manifest.webmanifest`, `icons/` — Home Screen app name and icon.
 - `data/closet-backup-from-claude.json` — wears logged on the claude.ai version. Import once via ⋮ → Rules → Restore.
 

@@ -192,6 +192,7 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 <style>
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1px solid var(--mark);box-shadow:0 6px 20px #0002;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);z-index:5}
 #toast[hidden]{display:none}
+#toast span{min-width:0;overflow-wrap:anywhere}#toast button{flex:none}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);width:min(420px,calc(100% - 24px));padding:18px}
 dialog::backdrop{background:#000a}
 dialog[open]{animation:sheet .5s cubic-bezier(.2,1.2,.3,1)}
@@ -322,10 +323,10 @@ function setWorn(id,d,on){
   month[k]=list;log[m]=month;save("log/"+m);render();
 }
 let tt;
-function toast(msg,label,fn){
+function toast(msg,label,fn,ms=5000){
   const t=document.getElementById("toast");clearTimeout(tt);
   t.replaceChildren(h("span",null,msg),label?h("button",{onclick:()=>{t.hidden=true;fn()}},label):"");
-  t.hidden=false;tt=setTimeout(()=>t.hidden=true,5000);
+  t.hidden=false;tt=setTimeout(()=>t.hidden=true,ms);
 }
 function tap(it){
   if(!ready)return toast("Still loading your closet.");
@@ -531,7 +532,7 @@ async function saveBackup(){
 }
 async function restoreBackup(f){
   if(!f)return;
-  toast("Replace everything here with "+f.name+"?","Replace",async()=>{try{await Store.restore(f);location.reload()}catch(e){toast(e instanceof SyntaxError?"That isn't a closet backup.":e.message||"The backup didn't open.")}});
+  toast("Replace everything here with "+f.name+"?","Replace",async()=>{try{await Store.restore(f);location.reload()}catch(e){toast(e instanceof SyntaxError?"That isn't a closet backup.":e.message||"The backup didn't open.")}},30000);
 }
 function rules(){
   return [card("Your rules",table(["Type","Limit"],[["T-shirts","1 wear a week"],["Shorts","2 wears a week"],["Long sleeves","2 wears a week"],["Long pants","2 wears a week"],["Jeans (tick the box on the item)","4 wears a week"],["Clinical dress pants","Not on back-to-back days"],["Gym tees and shorts","1 wear a week"],["Jackets, clinical shirts, suit","No limit"]])),
@@ -539,7 +540,7 @@ function rules(){
       chips("New week starts",[[1,"Monday"],[0,"Sunday"]],cfg.weekStart,v=>{if(!ready)return;cfg={...cfg,weekStart:v};day=ymd(new Date());save("config/main")})),
     Store.onClaude?null:card("Backup",h("p",null,"Your closet is saved only on this phone. Keep a backup file in case you delete the app or change phones."),
       h("div",{class:"row"},h("button",{onclick:saveBackup},"Save a backup"),h("button",{onclick:()=>document.getElementById("f-restore").click()},"Restore"),
-        h("input",{type:"file",id:"f-restore",accept:".json,application/json",hidden:"",onchange:e=>restoreBackup(e.target.files[0])})))];
+        h("input",{type:"file",id:"f-restore",accept:".json,application/json",hidden:"",onchange:e=>{const f=e.target.files[0];e.target.value="";restoreBackup(f)}})))];
 }
 function ripple(b,x,y){
   if(still.matches)return;const r=b.getBoundingClientRect(),d=2*Math.hypot(Math.max(x-r.left,r.right-x),Math.max(y-r.top,r.bottom-y)),st="--x:"+(x-r.left)+"px;--y:"+(y-r.top)+"px;--d:"+d+"px";
