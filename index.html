@@ -18,7 +18,7 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--mark);co
 :focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 
 /* buttons: warm, springy, with light that follows the finger */
-button{position:relative;overflow:hidden;min-height:40px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .5s cubic-bezier(.3,1.8,.5,1),background-color .25s,border-color .25s,box-shadow .25s}
+button{position:relative;overflow:hidden;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .5s cubic-bezier(.3,1.8,.5,1),background-color .25s,border-color .25s,box-shadow .25s}
 button:not(.mini,.garment,.hit,.edit,.plus,.dots button){background-image:linear-gradient(#ffffff12,#ffffff00 55%)}
 button:active{transform:scale(.93);transition-duration:.09s}
 .arrow:active{transform:scale(.86)}
@@ -107,7 +107,7 @@ nav,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .gridv .slot .hang:has(.garment:active){animation:swing .9s ease-out}
 @keyframes hangsway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
 @keyframes swing{20%{transform:rotate(-7deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}}
-.gridv .garment:active{transform:none}.gridv .garment{min-height:0;overflow:visible}.gridv .edit{min-height:32px}
+.gridv .garment:active{transform:none}.gridv .garment{min-height:0;overflow:visible}.gridv .edit{min-height:44px;min-width:44px;margin:-6px 0}
 .gridv .hook,.gridv .shoulders{position:absolute;fill:none;stroke:var(--metal);stroke-linecap:round;pointer-events:none}
 .gridv .hook{top:0;left:calc(50% - 12px);width:24px;height:28px;stroke-width:2.2;z-index:0}
 .gridv .shoulders{top:22px;left:0;width:100%;aspect-ratio:1;stroke-width:2.4;z-index:0}
@@ -127,7 +127,7 @@ nav,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .cab{position:relative;border-radius:8px;overflow:hidden;background:#0d0704;box-shadow:0 0 0 1px #0a0502}
 .cab::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;z-index:7;box-shadow:inset 0 0 0 1px #c9824833,inset 0 0 22px #000a}
 .bay-head{position:relative;z-index:6;min-height:50px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px 0 16px;background:linear-gradient(#150c07,#1b1009);box-shadow:0 1px 0 #ffb87626}
-.bay-head h2{flex:1 1 0;min-width:0;font-size:clamp(19px,5.6vw,25px);font-weight:400;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bay-head h2{flex:1 1 0;min-width:0;font-size:clamp(19px,5.6vw,25px);font-weight:400;letter-spacing:.01em;line-height:1.15;padding:6px 0}
 .bay-head div{display:flex;gap:4px;align-items:center;font-size:16px;white-space:nowrap;flex:none}
 .plus{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
 .plus svg{width:28px;height:28px;padding:6px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff0d;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .2s}
@@ -149,7 +149,7 @@ nav,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .info .name{font-size:24px;font-weight:700;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px #000}
 .info .left{color:var(--mute);font-size:17px;text-shadow:0 1px 4px #000}
 .info .rest{color:var(--warn)}
-.info .edit{pointer-events:auto;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:17px;min-height:40px;padding:4px 14px}
+.info .edit{pointer-events:auto;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:17px;min-height:44px;padding:4px 14px}
 .info.swap>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}.info.swap>:nth-child(2){animation-delay:.05s}.info.swap>:nth-child(3){animation-delay:.1s}
 @keyframes rise{from{opacity:0;transform:translateX(calc(var(--dir,0)*26px)) translateY(4px)}}
 .dots{position:absolute;left:0;right:0;bottom:3%;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;padding:0 14px}

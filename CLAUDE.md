@@ -26,7 +26,7 @@ GitHub Pages serves `main` at https://stuly-unicorn.github.io/taes-closet/ about
 - `sw.js` — offline cache. **Bump `CACHE` whenever you change files**, or phones keep the old copy. Other apps share the stuly-unicorn.github.io address, so it must only delete caches named `closet-v<number>`. A new file the app needs must be added to `SHELL`.
 - `manifest.webmanifest`, `icons/` — Home Screen app name and icon. The icon is pixel art in the same style as the Body and Library apps, drawn by `tools/make-icons.mjs` (`node tools/make-icons.mjs`). After changing it, raise the `?v=` on the icon links in `index.html` and the manifest too, or phones keep the old picture.
 - `tests/` — run with `node --test`. They read the rules straight out of `index.html` (from `const CATS=` to `function h(tag`, and `setWorn`), so keep those together.
-- `data/closet-backup-from-claude.json` — wears logged on the claude.ai version. Import once via ⋮ → Rules → Restore.
+- Backups, such as the wears logged on the claude.ai version, stay out of this public repo (git ignores `data/` and `closet-backup-*.json`). Restore one via ⋮ → Rules → Restore.
 
 ## Data model (paths in the docs store)
 - `items/<id>` — `{id, cat, name, color, photo?, jeans?, temps[], skies[], order, retired?}`. When no items are saved, the app shows built-in starter items (`starter()`); saving any item writes it here.

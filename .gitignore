@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+# Backups hold real wears and photos, and this project is public
+data/
+closet-backup-*.json

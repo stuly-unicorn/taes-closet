@@ -1,7 +1,7 @@
 // Saving, backups and restoring. Invented clothes only. Run: node --test
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fakeDatabase, openStore, read } from "./fake-phone.mjs";
+import { fakeDatabase, openStore } from "./fake-phone.mjs";
 
 const TEE = { id: "tee-1", cat: "tee", name: "Test tee", color: "#ffffff", temps: ["Hot"], skies: ["Sun"], order: 1 };
 const PNG = new Blob([Uint8Array.from({ length: 300 }, (_, i) => i % 256)], { type: "image/png" });
@@ -27,8 +27,8 @@ test("a backup restores every piece, wear, setting and photo on a new phone", as
   assert.deepEqual(JSON.parse(await (await again.Store.backup()).text()), JSON.parse(await backup.text()));
 });
 
-test("the backup from the claude.ai version opens", async () => {
-  const text = read("data/closet-backup-from-claude.json"), phone = fakeDatabase(); await (await openStore(phone)).Store.restore(file(text));
+test("a backup from the claude.ai version, with wears but no pieces, opens", async () => {
+  const text = JSON.stringify({ app: "closet", version: 1, docs: { "log/2026-12": { d: { "07": ["tee-1", "shorts-2"], "08": [] } } }, photos: {} }), phone = fakeDatabase(); await (await openStore(phone)).Store.restore(file(text));
   assert.deepEqual((await openStore(phone)).all(), JSON.parse(text).docs);
 });
 
