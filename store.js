@@ -31,9 +31,11 @@ return {
   async backup(){const t=idb.transaction("photos"),P=t.objectStore("photos"),[k,v]=await Promise.all([ask(P.getAllKeys()),ask(P.getAll())]),out={app:"closet",version:1,docs,photos:{}};
     for(let i=0;i<k.length;i++)out.photos[k[i]]=await b64(v[i]);return new Blob([JSON.stringify(out)],{type:"application/json"})},
   async restore(file){
-    const o=JSON.parse(await file.text()),ok=k=>/^(items\/[\w-]{1,80}|log\/\d{4}-\d\d|config\/main)$/.test(k);
-    if(o.app!=="closet"||typeof o.docs!=="object"||!Object.keys(o.docs).every(ok))throw Error("That isn't a closet backup.");
-    const pics=[];for(const [k,u] of Object.entries(o.photos||{})){const m=/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(u);if(m)pics.push([k,new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})])}
+    const o=JSON.parse(await file.text()),wrong=()=>Error("That isn't a closet backup."),obj=v=>!!v&&typeof v==="object"&&!Array.isArray(v),list=v=>v==null||Array.isArray(v);
+    /* checked before anything is replaced: a file the app couldn't open would leave no closet at all */
+    const ok=([k,v])=>/^(items\/[\w-]{1,80}|log\/\d{4}-\d\d|config\/main)$/.test(k)&&obj(v)&&(k[0]!=="i"||list(v.temps)&&list(v.skies))&&(k[0]!=="l"||v.d==null||obj(v.d)&&Object.values(v.d).every(list));
+    if(!obj(o)||o.app!=="closet"||!obj(o.docs)||!Object.entries(o.docs).every(ok))throw wrong();
+    const pics=[];try{for(const [k,u] of Object.entries(o.photos||{})){const m=/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(u);if(m)pics.push([k,new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]})])}}catch(e){throw wrong()}
     const t=idb.transaction(["docs","photos"],"readwrite"),D=t.objectStore("docs"),P=t.objectStore("photos");D.clear();P.clear();
     for(const k in o.docs)D.put(o.docs[k],k);for(const [k,b] of pics)P.put(b,k);await done(t);
   }
