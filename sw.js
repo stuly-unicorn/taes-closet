@@ -1,6 +1,6 @@
 /* Keeps the closet opening offline. Shows the saved copy at once, then fetches a fresh one for next time.
    Bump the number in CACHE with every change, so phones pick it up. */
-const CACHE="closet-v2";
+const CACHE="closet-v3";
 const SHELL=["./","index.html","store.js","art.js","cloth.js","manifest.webmanifest","room-tall.webp","room-wide.webp","icons/icon-180.png","icons/icon-192.png"];
 /* "reload" skips the browser's own cache, which can hold a file for 10 minutes after a publish */
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
